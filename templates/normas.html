@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Normas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-secondary text-white">
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">
+        La Cámara de las Reglas
+    </h1>
+
+    <div class="card p-4 mb-4 text-dark">
+        <h3>Normas</h3>
+        <ul>
+            <li>Se requiere 80% de asistencia para tener derecho a evaluación parcial (no tener más de 3 faltas).</li>
+            <li>Respetar horarios (se permiten 10 minutos de tolerancia).</li>
+            <li>Las tareas y trabajos presentarlos en tiempo y forma.</li>
+            <li>Uso de laptops y/o dispositivos móviles quedará limitados a uso exclusivo de las actividades que así lo requieran.</li>
+            <li>Prohibido el uso de audífonos durante la clase.</li>
+            <li>Prohibido comer y/o tomar líquidos en el salón.</li>
+        </ul>
+    </div>
+
+    <form method="POST">
+
+        <div class="mb-3">
+            <label class="form-label">
+                {{ preguntas[0].pregunta }}
+            </label>
+            <input type="text"
+                   name="r1"
+                   class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">
+                {{ preguntas[1].pregunta }}
+            </label>
+            <input type="text"
+                   name="r2"
+                   class="form-control">
+        </div>
+
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="check" id="checkNota">
+            <label class="form-check-label" for="checkNota">
+                Me comprometo a cumplir las reglas
+            </label>
+        </div>
+
+        {% if mensaje %}
+        <div class="alert alert-danger p-2 small mb-3">
+            {{ mensaje }}
+        </div>
+        {% endif %}
+
+        <button class="btn btn-dark">
+            Validar sección
+        </button>
+
+    </form>
+
+    <a href="/" class="btn btn-light mt-3">
+        Volver
+    </a>
+
+</div>
+
+</body>
+</html>

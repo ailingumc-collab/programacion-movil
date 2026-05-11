@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Notas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-secondary text-white">
+
+<div class="container mt-5">
+    <h1 class="mb-4">El Oráculo de las Notas</h1>
+
+    <div class="card p-4 mb-4 text-dark">
+        <h3>Porcentajes de Evaluación</h3>
+        <ul>
+            <li>Evidencia de conocimiento: 40%</li>
+            <li>Evidencia de desempeño: 20%</li>
+            <li>Evidencia de producto: 30%</li>
+            <li>Proyecto Integrador: 50% (3er Parcial)</li>
+        </ul>
+    </div>
+
+    <form method="POST">
+        <div class="mb-3">
+            <label class="form-label">{{ preguntas[0].pregunta }}</label>
+            <input type="text" name="r1" class="form-control">
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">{{ preguntas[1].pregunta }}</label>
+            <input type="text" name="r2" class="form-control">
+        </div>
+
+        <!-- Checkbox -->
+        <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" name="check" id="checkNota">
+            <label class="form-check-label" for="checkNota">
+                Acepto los porcentajes de evaluación
+            </label>
+        </div>
+
+        {% if mensaje %}
+        <div class="alert alert-danger p-2 small mb-3">
+            {{ mensaje }}
+        </div>
+        {% endif %}
+
+        <button class="btn btn-dark">Validar sección</button>
+    </form>
+
+    <a href="/" class="btn btn-light mt-3">Volver</a>
+</div>
+
+</body>
+</html>
